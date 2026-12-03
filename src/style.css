@@ -1,15 +1,28 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    color-scheme: light dark;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     text-wrap: balance;
   }
 
-  p, blockquote, li {
+  p,
+  blockquote,
+  li {
     text-wrap: pretty;
   }
 }
+
+
+body{
+  @apply flex flex-col items-center bg-blue-50
+}
+
+input{
+  @apply border-2 border-slate-200 rounded-xl
+}
+
