@@ -1,5 +1,5 @@
 <script setup>
-import { getFlowers } from "../api/flowers";
+import { createFlowers, getFlowers } from "../api/flowers";
 </script>
 
 <script>
@@ -21,6 +21,11 @@ export default {
     async loadFlowers() {
       this.flowers = await getFlowers();
     },
+
+    async createNewFlower() {
+      await createFlowers(this.newflowers);
+      await this.loadFlowers();
+    },
   },
 
   mounted() {
@@ -30,6 +35,26 @@ export default {
 </script>
 
 <template>
+  <form @submit.prevent="createNewFlower" class="">
+    <label for="name">Name</label>
+    <input v-model="newflowers.name" type="name" name="name" />
+
+    <label for="color">Color</label>
+    <input v-model="newflowers.color" type="text" name="color" />
+
+    <label for="image">Image</label>
+    <input v-model="newflowers.image" type="text" name="image" />
+
+    <label for="isAngiosperm">IsAngiosperm</label>
+    <input
+      v-model="newflowers.isAngiosperm"
+      type="checkbox"
+      name="isAngiosperm"
+    />
+
+    <button type="submit">Beküldés</button>
+  </form>
+
   <table class="">
     <thead class="">
       <tr>
