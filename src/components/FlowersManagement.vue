@@ -27,8 +27,8 @@ export default {
       await this.loadFlowers();
     },
 
-    async deleteNewFlower() {
-      await deleteFlowers(this.newflowers);
+    async deleteNewFlower(id) {
+      await deleteFlowers(id);
       await this.loadFlowers();
     },
   },
@@ -77,6 +77,7 @@ export default {
         <td>{{ flower.color }}</td>
         <td><img :src="flower.image" :alt="flower.name" /></td>
         <td>{{ flower.isAngiosperm }}</td>
+        <button v-on:click="deleteNewFlower(flower.id)">Törlés</button>
       </tr>
     </tbody>
   </table>
