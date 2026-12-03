@@ -1,5 +1,5 @@
 <script setup>
-import { createFlowers, getFlowers } from "../api/flowers";
+import { createFlowers, deleteFlowers, getFlowers } from "../api/flowers";
 </script>
 
 <script>
@@ -24,6 +24,11 @@ export default {
 
     async createNewFlower() {
       await createFlowers(this.newflowers);
+      await this.loadFlowers();
+    },
+
+    async deleteNewFlower() {
+      await deleteFlowers(this.newflowers);
       await this.loadFlowers();
     },
   },
